@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, MapPin } from 'lucide-react';
+import { Camera, MapPin, Mail, Phone } from 'lucide-react';
 import { BRAND } from '../data/products';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 
@@ -23,10 +23,24 @@ export default function Contact() {
             <h3 className="font-display text-2xl ">Instagram</h3>
             <p className="text-sm text-white/80 mt-1">@{BRAND.handle}, DMs open</p>
           </a>
+          <a href={`mailto:${BRAND.email}`} className="p-8 bg-white border border-line hover:border-ink transition">
+            <Mail className="w-8 h-8 mb-4 text-ink" />
+            <h3 className="font-display text-2xl text-ink">Email</h3>
+            <p className="text-sm text-muted mt-1 break-all">{BRAND.email}</p>
+          </a>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <a href={BRAND.phoneHref} className="p-8 bg-white border border-line hover:border-ink transition">
+            <Phone className="w-8 h-8 mb-4 text-ink" />
+            <h3 className="font-display text-2xl text-ink">Phone</h3>
+            <p className="text-sm text-muted mt-1">{BRAND.phone} (calls and WhatsApp)</p>
+          </a>
           <div className="p-8 bg-white border border-line">
             <MapPin className="w-8 h-8 mb-4 text-ink" />
-            <h3 className="font-display text-2xl text-ink">Studio</h3>
-            <p className="text-sm text-muted mt-1">{BRAND.city}. Shipping all over India.</p>
+            <h3 className="font-display text-2xl text-ink">Studio address</h3>
+            <p className="text-sm text-ink font-bold mt-1">{BRAND.legalName}</p>
+            <p className="text-sm text-muted">{BRAND.address}</p>
+            <p className="text-sm text-muted mt-2">Shipping across India and to selected countries.</p>
           </div>
         </div>
       </div>

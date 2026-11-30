@@ -4,7 +4,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 
 const ITEMS = [
   { icon: Palette, title: 'FULLY CUSTOM', subtitle: 'Print whatever you imagine' },
-  { icon: Truck, title: 'ALL INDIA SHIPPING', subtitle: 'From Trivandrum, Kerala' },
+  { icon: Truck, title: 'INDIA & ABROAD SHIPPING', subtitle: 'From Trivandrum, Kerala' },
   { icon: WhatsAppIcon, title: 'ORDER ON WHATSAPP', subtitle: 'Share your design, we handle the rest' },
   { icon: Users, title: 'GROUP & BULK ORDERS', subtitle: 'Temples, families, teams and events' },
 ];

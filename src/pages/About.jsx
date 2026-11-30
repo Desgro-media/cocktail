@@ -11,7 +11,7 @@ export default function About() {
           <span className="text-[12px] font-bold text-gold uppercase tracking-[0.25em]">ABOUT US</span>
           <h1 className="font-display text-5xl md:text-8xl leading-[0.9] mt-3">PRINT WHATEVER<br />YOU IMAGINE</h1>
           <p className="text-white/80 text-[17px] max-w-2xl mt-6 leading-relaxed">
-            {BRAND.name} is a custom clothing brand from {BRAND.city}. We print your ideas on T-shirts, shirts, hoodies and caps, and ship them all over India.
+            {BRAND.name} is a custom clothing brand from {BRAND.city}. We print your ideas on T-shirts, shirts, hoodies and caps, and ship them across India and to selected countries abroad.
           </p>
         </div>
       </section>
