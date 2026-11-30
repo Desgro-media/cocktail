@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import ProductImage from '../components/ProductImage';
 import { BRAND } from '../data/products';
-import { STORE, COUNTRIES, isShippable, shippingFor } from '../config/store';
+import { STORE, COUNTRIES, isShippable, shippingFor, isCourierSeparate } from '../config/store';
 import { createPayment, isPaymentConfigured } from '../services/payments';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 
@@ -46,7 +46,8 @@ export default function Checkout() {
   const country = COUNTRIES.find((c) => c.code === form.country);
   const international = form.country !== 'IN';
   const shippable = isShippable(form.country);
-  const shipping = shippingFor(form.country, subtotal);
+  const shipping = shippingFor(form.country);
+  const courierSeparate = isCourierSeparate(form.country);
   const total = subtotal + shipping;
 
   const message = [
@@ -135,7 +136,7 @@ export default function Checkout() {
               <p className="flex gap-2 text-[13px] bg-gold/20 border border-gold px-3 py-2">
                 <Globe className="w-4 h-4 shrink-0 mt-0.5" />
                 {shippable
-                  ? `International shipping: ₹${shipping.toLocaleString()} per order. Import duties or taxes in your country, if any, are collected by the courier on delivery.`
+                  ? 'International order: the courier charge is not included here. After packing your order we will tell you the courier charge and send a separate payment link. Import duties or taxes in your country, if any, are collected by the courier on delivery.'
                   : 'We are setting up shipping to this country. Send your order request and we will confirm if and how we can deliver.'}
               </p>
             )}
@@ -186,9 +187,9 @@ export default function Checkout() {
             ))}
           </div>
           <div className="flex justify-between border-t border-line mt-5 pt-4 text-[14px]"><span>Subtotal</span><span>₹{subtotal.toLocaleString()}</span></div>
-          <div className="flex justify-between mt-2 text-[14px]"><span>Shipping{international ? ' (international)' : ''}</span><span>{shipping === 0 ? 'Free' : `₹${shipping.toLocaleString()}`}</span></div>
+          <div className="flex justify-between mt-2 text-[14px]"><span>Courier charge{international ? ' (international)' : ''}</span><span>{courierSeparate ? 'Charged separately' : `₹${shipping.toLocaleString()}`}</span></div>
           <div className="flex justify-between border-t border-line mt-3 pt-3 font-bold"><span>Total</span><span>₹{total.toLocaleString()}</span></div>
-          {international && <p className="text-[12px] text-muted mt-2">Charged in INR. Your bank converts it to your currency. Import duties, if any, are paid on delivery.</p>}
+          {international && <p className="text-[12px] text-muted mt-2">Charged in INR; your bank converts it to your currency. The international courier charge is paid separately, and import duties, if any, on delivery.</p>}
         </aside>
       </div>
     </div>

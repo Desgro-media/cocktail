@@ -1,7 +1,7 @@
 // Server-side order pricing. The browser sends only product ids, sizes and quantities;
 // every price comes from src/data/products.js here on the server, so nobody can change the amount they pay.
 import { PRODUCTS } from '../../src/data/products.js';
-import { STORE, isShippable, shippingFor } from '../../src/config/store.js';
+import { STORE, isShippable, shippingFor, isCourierSeparate } from '../../src/config/store.js';
 
 const MAX_QTY = 50;
 const clip = (v, n = 256) => String(v ?? '').slice(0, n);
@@ -23,7 +23,7 @@ export function priceOrder(body) {
   });
 
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-  const shipping = shippingFor(country, subtotal);
+  const shipping = shippingFor(country);
   const total = subtotal + shipping;
 
   // Razorpay "notes": max 15 keys, 256 chars each. Shown in the dashboard and in webhooks.
@@ -34,7 +34,7 @@ export function priceOrder(body) {
     country,
     address: clip([shippingAddress.line1, shippingAddress.city, shippingAddress.region, shippingAddress.postal, country].filter(Boolean).join(', ')),
     items: clip(lines.map((l) => `${l.qty}x ${l.name} (${l.size})`).join('; ')),
-    shipping_inr: String(shipping),
+    shipping_inr: isCourierSeparate(country) ? 'international courier charged separately' : String(shipping),
     design_notes: clip(notes),
   };
 
