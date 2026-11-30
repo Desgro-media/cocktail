@@ -154,7 +154,7 @@ export default function Home() {
             </h1>
 
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="text-[15px] sm:text-[17px] text-white/90 max-w-xl mt-6 leading-relaxed">
-              Custom printed shirts, T-shirts, hoodies and caps. Temple themes, festival designs, kids and family combos. Send us your idea and we print it in Trivandrum and ship it anywhere in India.
+              Custom printed shirts, T-shirts, hoodies and caps. Temple themes, festival designs, kids and family combos. Send us your idea and we print it in Trivandrum and ship it across India and abroad.
             </motion.p>
 
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3, ease: [0.2, 0.75, 0.2, 1] }} className="flex flex-wrap items-center gap-4 mt-8">
@@ -195,7 +195,7 @@ export default function Home() {
           {[
             { icon: Palette, t: 'Any design, any theme', d: 'Temple, festival, name or photo prints' },
             { icon: Users, t: 'Singles, groups and combos', d: 'Dad and son, family and team orders' },
-            { icon: Truck, t: 'Ships all over India', d: 'Printed in Trivandrum, Kerala' },
+            { icon: Truck, t: 'Ships across India & abroad', d: 'Printed in Trivandrum, Kerala' },
           ].map(({ icon: Icon, t, d }) => (
             <div key={t} className="flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-brand/20 flex items-center justify-center shrink-0"><Icon className="w-5 h-5 text-gold" /></span>

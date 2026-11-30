@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-5 space-y-4">
             <BrandLogo />
             <p className="text-[14px] text-white/70 leading-relaxed max-w-md">
-              {BRAND.name}. {BRAND.tagline}. Custom printed T-shirts, shirts, hoodies and caps, made in {BRAND.city} and shipped all over India.
+              {BRAND.name}. {BRAND.tagline}. Custom printed T-shirts, shirts, hoodies and caps, made in {BRAND.city} and shipped across India and abroad.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a href={BRAND.whatsapp} target="_blank" rel="noreferrer"
@@ -45,9 +45,16 @@ export default function Footer() {
               <li><Link to="/faq" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">FAQs</Link></li>
               <li><Link to="/contact" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Contact</Link></li>
               <li><Link to="/policy/shipping" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Shipping Policy</Link></li>
-              <li><Link to="/policy/returns" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Returns Policy</Link></li>
+              <li><Link to="/policy/refund" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Cancellation &amp; Refunds</Link></li>
+              <li><Link to="/policy/privacy" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/policy/terms" className="block py-2 md:py-0 md:inline text-white/70 hover:text-brand transition-colors">Terms of Service</Link></li>
             </ul>
-            <p className="text-[13px] text-white/50 mt-5">{BRAND.city}</p>
+            <address className="not-italic text-[13px] text-white/60 mt-5 space-y-1">
+              <p className="font-bold text-white/80">{BRAND.legalName}</p>
+              <p>{BRAND.address}</p>
+              <p><a href={`mailto:${BRAND.email}`} className="hover:text-brand">{BRAND.email}</a></p>
+              <p><a href={BRAND.phoneHref} className="hover:text-brand">{BRAND.phone}</a></p>
+            </address>
           </div>
         </div>
         <div className="pt-6 pb-24 md:pb-6 text-[12px] text-white/50 uppercase tracking-wider">

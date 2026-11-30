@@ -11,6 +11,13 @@ export const BRAND = {
   instagram: 'https://www.instagram.com/cocktail_custom_/',
   whatsapp: 'https://wa.me/message/ULSJXJDDOUOVL1',
   city: 'Trivandrum, Kerala',
+  // Registered business details (shown on Contact, policies and footer; Razorpay checks these)
+  legalName: 'COCKTAIL MENS WEAR',
+  address: 'Kulavikonam, Nedumangad, Thiruvananthapuram, Kerala 695541, India',
+  email: 'cocktailcustom@gmail.com',
+  phone: '+91 79941 40677',
+  phoneHref: 'tel:+917994140677',
+  refundDays: 10,
   tagline: 'Print whatever you imagine',
 };
 
@@ -308,13 +315,13 @@ export const FAQS = [
     id: 5,
     category: 'Delivery',
     question: 'Do you ship across India?',
-    answer: 'Yes. We are based in Trivandrum, Kerala and ship all over India.',
+    answer: 'Yes. We are based in Trivandrum, Kerala, ship all over India, and also ship to selected countries (UAE, Gulf, UK, USA and more).',
   },
 ];
 
 export const USPS = [
   { title: 'FULLY CUSTOM', text: 'Your idea, your design, printed exactly the way you imagine it.' },
-  { title: 'ALL INDIA SHIPPING', text: 'Based in Trivandrum, delivering across India.' },
+  { title: 'INDIA & WORLDWIDE SHIPPING', text: 'Based in Trivandrum, delivering across India and abroad.' },
   { title: 'FOR EVERYONE', text: 'Adults, kids (sizes 20 to 38), couples, dad & son combos and groups.' },
   { title: 'T-SHIRTS • SHIRTS • HOODIES • CAPS', text: 'One studio for everything you want to wear.' },
 ];
