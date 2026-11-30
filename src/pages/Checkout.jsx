@@ -1,23 +1,37 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, CreditCard, Globe, AlertCircle } from 'lucide-react';
+import { Lock, CreditCard, Globe, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import ProductImage from '../components/ProductImage';
 import { BRAND } from '../data/products';
-import { STORE, COUNTRIES, isShippable } from '../config/store';
+import { STORE, COUNTRIES, isShippable, shippingFor } from '../config/store';
 import { createPayment, isPaymentConfigured } from '../services/payments';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 
 export default function Checkout() {
-  const { items, subtotal, showToast } = useCart();
+  const { items, subtotal, showToast, clearCart } = useCart();
   const { user } = useAuth();
   const [form, setForm] = useState({
     name: user?.name || '', email: user?.email || '', country: 'IN', phone: '',
     address: '', city: '', region: '', postal: '', notes: '',
   });
   const [busy, setBusy] = useState(false);
+  const [paid, setPaid] = useState(null); // { paymentId, email }
+  const formRef = useRef(null);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  if (paid) {
+    return (
+      <div className="bg-mist min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+        <CheckCircle2 className="w-14 h-14 text-green-600 mb-4" />
+        <h1 className="font-display text-4xl mb-2">THANK YOU, ORDER PLACED</h1>
+        <p className="text-muted text-[14px] max-w-md mb-2">Your payment was successful. We will contact you at {paid.email} to confirm your design and delivery.</p>
+        <p className="text-[13px] mb-6">Payment ID: <span className="font-bold">{paid.paymentId}</span></p>
+        <Link to="/shop" className="px-8 py-3 rounded-full bg-ink text-white font-bold text-[13px] uppercase tracking-wider">Continue shopping</Link>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (
@@ -32,6 +46,8 @@ export default function Checkout() {
   const country = COUNTRIES.find((c) => c.code === form.country);
   const international = form.country !== 'IN';
   const shippable = isShippable(form.country);
+  const shipping = shippingFor(form.country, subtotal);
+  const total = subtotal + shipping;
 
   const message = [
     `Hi Cocktail Custom, I would like to order:`,
@@ -53,6 +69,7 @@ export default function Checkout() {
   };
 
   const payOnline = async () => {
+    if (!formRef.current?.reportValidity()) return;
     setBusy(true);
     try {
       const res = await createPayment({
@@ -60,8 +77,17 @@ export default function Checkout() {
         currency: STORE.baseCurrency,
         customer: { name: form.name, email: form.email, phone: `${country?.dial}${form.phone}` },
         shippingAddress: { line1: form.address, city: form.city, region: form.region, postal: form.postal, country: form.country },
+        notes: form.notes,
       });
-      if (res.redirectUrl) window.location.assign(res.redirectUrl);
+      if (res.status === 'paid') {
+        setPaid({ paymentId: res.paymentId, email: form.email });
+        clearCart();
+        window.scrollTo(0, 0);
+      } else if (res.status === 'error') {
+        showToast(res.message);
+      }
+    } catch {
+      showToast('Something went wrong. Please try again or order on WhatsApp.');
     } finally {
       setBusy(false);
     }
@@ -73,7 +99,7 @@ export default function Checkout() {
   return (
     <div className="bg-mist py-12 md:py-16">
       <div className="max-w-[1100px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <form onSubmit={whatsapp} className="lg:col-span-7 bg-white border border-line p-6 sm:p-10 space-y-5">
+        <form ref={formRef} onSubmit={whatsapp} className="lg:col-span-7 bg-white border border-line p-6 sm:p-10 space-y-5">
           <h1 className="font-display text-3xl">CHECKOUT</h1>
 
           {!user && (
@@ -109,7 +135,7 @@ export default function Checkout() {
               <p className="flex gap-2 text-[13px] bg-gold/20 border border-gold px-3 py-2">
                 <Globe className="w-4 h-4 shrink-0 mt-0.5" />
                 {shippable
-                  ? 'International order: shipping charges and any import duties or taxes will be confirmed before you pay.'
+                  ? `International shipping: ₹${shipping.toLocaleString()} per order. Import duties or taxes in your country, if any, are collected by the courier on delivery.`
                   : 'We are setting up shipping to this country. Send your order request and we will confirm if and how we can deliver.'}
               </p>
             )}
@@ -159,8 +185,10 @@ export default function Checkout() {
               </div>
             ))}
           </div>
-          <div className="flex justify-between border-t border-line mt-5 pt-4 font-bold"><span>Subtotal</span><span>₹{subtotal.toLocaleString()}</span></div>
-          <p className="text-[12px] text-muted mt-2">Shipping{international ? ', duties and taxes' : ''} confirmed before you pay.</p>
+          <div className="flex justify-between border-t border-line mt-5 pt-4 text-[14px]"><span>Subtotal</span><span>₹{subtotal.toLocaleString()}</span></div>
+          <div className="flex justify-between mt-2 text-[14px]"><span>Shipping{international ? ' (international)' : ''}</span><span>{shipping === 0 ? 'Free' : `₹${shipping.toLocaleString()}`}</span></div>
+          <div className="flex justify-between border-t border-line mt-3 pt-3 font-bold"><span>Total</span><span>₹{total.toLocaleString()}</span></div>
+          {international && <p className="text-[12px] text-muted mt-2">Charged in INR. Your bank converts it to your currency. Import duties, if any, are paid on delivery.</p>}
         </aside>
       </div>
     </div>

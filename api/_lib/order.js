@@ -1,0 +1,45 @@
+// Server-side order pricing. The browser sends only product ids, sizes and quantities;
+// every price comes from src/data/products.js here on the server, so nobody can change the amount they pay.
+import { PRODUCTS } from '../../src/data/products.js';
+import { STORE, isShippable, shippingFor } from '../../src/config/store.js';
+
+const MAX_QTY = 50;
+const clip = (v, n = 256) => String(v ?? '').slice(0, n);
+
+export function priceOrder(body) {
+  const { items, customer = {}, shippingAddress = {}, notes = '' } = body || {};
+  if (!Array.isArray(items) || items.length === 0 || items.length > 30) throw new Error('Your bag is empty or too large.');
+
+  const country = String(shippingAddress.country || '');
+  if (!isShippable(country)) throw new Error('We do not ship to this country yet.');
+  if (!customer.name || !customer.email || !customer.phone) throw new Error('Please fill in your name, email and phone.');
+
+  const lines = items.map(({ id, size, qty }) => {
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p || p.inStock === false) throw new Error('A product in your bag is no longer available.');
+    if (!p.sizes.includes(size)) throw new Error(`Size ${size} is not available for ${p.name}.`);
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) throw new Error(`Quantity for ${p.name} must be 1 to ${MAX_QTY}.`);
+    return { id, name: p.name, size, qty, price: p.price, lineTotal: p.price * qty };
+  });
+
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
+  const shipping = shippingFor(country, subtotal);
+  const total = subtotal + shipping;
+
+  // Razorpay "notes": max 15 keys, 256 chars each. Shown in the dashboard and in webhooks.
+  const razorpayNotes = {
+    customer_name: clip(customer.name),
+    email: clip(customer.email),
+    phone: clip(customer.phone),
+    country,
+    address: clip([shippingAddress.line1, shippingAddress.city, shippingAddress.region, shippingAddress.postal, country].filter(Boolean).join(', ')),
+    items: clip(lines.map((l) => `${l.qty}x ${l.name} (${l.size})`).join('; ')),
+    shipping_inr: String(shipping),
+    design_notes: clip(notes),
+  };
+
+  return { lines, subtotal, shipping, total, currency: STORE.baseCurrency, razorpayNotes };
+}
+
+export const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
