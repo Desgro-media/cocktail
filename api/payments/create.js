@@ -2,7 +2,7 @@
 // Prices the order on the server and creates a Cashfree order. Returns the payment session the browser
 // needs to open Cashfree Checkout.
 import { priceOrder, json } from '../_lib/order.js';
-import { cashfree, cashfreeMode, isConfigured, normalisePhone } from '../_lib/cashfree.js';
+import { cashfree, cashfreeMode, isConfigured, normalisePhone, describeKeys } from '../_lib/cashfree.js';
 import { saveNewOrder } from '../_lib/db.js';
 
 export async function POST(request) {
@@ -46,7 +46,7 @@ export async function POST(request) {
     },
   });
   if (!ok) {
-    console.error(status === 401 ? 'Cashfree rejected the API keys (check CASHFREE_APP_ID / CASHFREE_SECRET_KEY / CASHFREE_ENV)' : 'Cashfree order create failed', status, data?.message || data);
+    console.error(status === 401 ? 'Cashfree rejected the API keys (check CASHFREE_APP_ID / CASHFREE_SECRET_KEY / CASHFREE_ENV)' : 'Cashfree order create failed', status, data?.message || data, '|', describeKeys());
     return json({ error: 'Could not start the payment. Please try again or order on WhatsApp.' }, 502);
   }
 
