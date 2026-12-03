@@ -20,12 +20,12 @@ const POLICY_DATA = {
       {
         h2: '2. Shipping within India',
         content:
-          `We ship all over India through courier partners. Shipping is free on orders of ${INR(SHIPPING.freeDomesticAbove)} or more; below that a flat ${INR(SHIPPING.domesticFee)} is charged. The shipping charge is shown at checkout before you pay. Tracking details are sent once the order is dispatched.`,
+          `We ship all over India through courier partners. A courier charge of ${INR(SHIPPING.domesticFee)} applies to every order (there is no free delivery). It is shown at checkout and included in the amount you pay. Tracking details are sent once the order is dispatched.`,
       },
       {
         h2: '3. International shipping',
         content:
-          `We ship to selected countries (including UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Singapore, Malaysia, the UK, the USA, Canada, Australia and Germany). International shipping is a flat ${INR(SHIPPING.international)} per order, shown at checkout. Prices are charged in Indian Rupees (INR); your bank converts the amount to your currency. Import duties or taxes charged by your country, if any, are paid by the customer on delivery.`,
+          `We ship to selected countries (including UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Singapore, Malaysia, the UK, the USA, Canada, Australia and Germany). The international courier charge is not included in the checkout amount: after your order is packed, we tell you the courier charge (based on weight and destination) and send you a separate payment link. Your order is dispatched once the courier charge is paid. Prices are charged in Indian Rupees (INR); your bank converts the amount to your currency. Import duties or taxes charged by your country, if any, are paid by the customer on delivery.`,
       },
       {
         h2: '4. Wrong address or failed delivery',
@@ -76,12 +76,12 @@ const POLICY_DATA = {
       {
         h2: '2. Payments',
         content:
-          'Online payments are processed by Razorpay. Card, UPI and bank details are entered on Razorpay\'s secure page; we never see or store them.',
+          'Online payments are processed by Cashfree Payments. Card, UPI and bank details are entered on Cashfree\'s secure payment window; we never see or store them.',
       },
       {
         h2: '3. Sharing',
         content:
-          'We do not sell your personal information. It is shared only with our payment partner (Razorpay) and delivery partners, as needed to complete your order, or when required by law.',
+          'We do not sell your personal information. It is shared only with our payment partner (Cashfree Payments) and delivery partners, as needed to complete your order, or when required by law.',
       },
       {
         h2: '4. Your choices',

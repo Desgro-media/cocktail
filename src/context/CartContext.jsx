@@ -123,9 +123,6 @@ export function CartProvider({ children }) {
 
   const totalCount = items.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const freeDeliveryThreshold = 1499;
-  const isFreeDeliveryUnlocked = subtotal >= freeDeliveryThreshold;
-  const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
 
   return (
     <CartContext.Provider
@@ -133,9 +130,6 @@ export function CartProvider({ children }) {
         items,
         totalCount,
         subtotal,
-        freeDeliveryThreshold,
-        isFreeDeliveryUnlocked,
-        remainingForFreeDelivery,
         isCartOpen,
         setIsCartOpen,
         openCart: () => setIsCartOpen(true),

@@ -10,22 +10,24 @@ export const STORE = {
 
   // Payment gateway: null until the client chooses one. See src/services/payments.js.
   // Examples later: 'razorpay' | 'cashfree' | 'payu' | 'paypal' | 'stripe'
-  gateway: 'razorpay',
+  gateway: 'cashfree',
 
   // Countries we ship to. 'IN' is domestic. Remove a country here to stop taking paid orders for it.
   shipTo: ['IN', 'AE', 'SA', 'QA', 'KW', 'OM', 'BH', 'SG', 'MY', 'GB', 'US', 'CA', 'AU', 'DE'],
 };
 
-// ⚠️  PLACEHOLDER shipping charges in INR. Confirm with the client and the courier's rate cards.
-// Used by the checkout display AND by the server when it calculates the amount to charge.
+// Courier charges in INR. Used by the checkout display AND by the server when it calculates the amount to charge.
+// - India: every order pays the courier charge below (there is no free delivery).
+//   ⚠️  domesticFee is a PLACEHOLDER: set it to the client's real courier charge.
+// - International: the courier charge is NOT collected at checkout. The shop quotes it after packing
+//   and collects it separately (e.g. a Cashfree Payment Link). Import duties are paid by the customer on delivery.
 export const SHIPPING = {
   domesticFee: 99,
-  freeDomesticAbove: 1499,
-  international: 1500, // flat per order; import duties/taxes are paid by the customer on delivery
 };
 
-export const shippingFor = (country, subtotal) =>
-  country === 'IN' ? (subtotal >= SHIPPING.freeDomesticAbove ? 0 : SHIPPING.domesticFee) : SHIPPING.international;
+export const isCourierSeparate = (country) => country !== 'IN';
+
+export const shippingFor = (country) => (isCourierSeparate(country) ? 0 : SHIPPING.domesticFee);
 
 // Full list shown in the address form so international customers can enter their country.
 // Keep or trim as needed; the store only accepts orders for countries in STORE.shipTo.

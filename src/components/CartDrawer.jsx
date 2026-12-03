@@ -11,9 +11,6 @@ export default function CartDrawer() {
     items,
     totalCount,
     subtotal,
-    freeDeliveryThreshold,
-    isFreeDeliveryUnlocked,
-    remainingForFreeDelivery,
     isCartOpen,
     closeCart,
     updateQty,
@@ -28,7 +25,6 @@ export default function CartDrawer() {
     PRODUCTS.find((p) => !items.some((i) => i.id === p.id && true) && p.inStock) ||
     PRODUCTS[1];
 
-  const progressPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
 
   const handleCheckout = () => {
     closeCart();
@@ -71,30 +67,6 @@ export default function CartDrawer() {
               >
                 <X className="w-5 h-5 text-ink group-hover:rotate-90 transition-transform duration-300" />
               </button>
-            </div>
-
-            {/* Free Delivery Bar */}
-            <div className="px-5 py-3.5 bg-ink text-white border-b border-black">
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-2">
-                <span>
-                  {isFreeDeliveryUnlocked ? (
-                    <span className="text-gold flex items-center gap-1">
-                      YOU'VE UNLOCKED FREE DELIVERY
-                    </span>
-                  ) : (
-                    `₹${remainingForFreeDelivery} away from free delivery`
-                  )}
-                </span>
-                <span className="text-white/60">GOAL: ₹{freeDeliveryThreshold}</span>
-              </div>
-              <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.7, ease: [0.2, 0.75, 0.2, 1] }}
-                  className="h-full bg-signature-grad"
-                />
-              </div>
             </div>
 
             {/* Cart Body */}
@@ -259,6 +231,7 @@ export default function CartDrawer() {
                     ₹{subtotal.toLocaleString()}
                   </span>
                 </div>
+                <p className="text-[12px] text-muted -mt-1">Courier charge is added at checkout.</p>
 
                 <div className="flex items-center gap-1.5 text-[11px] text-muted">
                   <ShieldCheck className="w-3.5 h-3.5 text-ink" />
