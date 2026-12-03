@@ -4,17 +4,29 @@ import crypto from 'node:crypto';
 
 const API_VERSION = '2023-08-01';
 
-export const cashfreeMode = () => (process.env.CASHFREE_ENV === 'production' ? 'production' : 'sandbox');
+// Values pasted into Vercel sometimes carry spaces or line breaks; ignore them.
+const env = (name) => String(process.env[name] || '').trim();
+const appId = () => env('CASHFREE_APP_ID');
+const secret = () => env('CASHFREE_SECRET_KEY');
+
+export const cashfreeMode = () => (env('CASHFREE_ENV').toLowerCase() === 'production' ? 'production' : 'sandbox');
 const baseUrl = () => (cashfreeMode() === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg');
 
-export const isConfigured = () => Boolean(process.env.CASHFREE_APP_ID && process.env.CASHFREE_SECRET_KEY);
+export const isConfigured = () => Boolean(appId() && secret());
+
+// Safe description of the configured keys for logs (never prints the secret part).
+export const describeKeys = () => {
+  const id = appId();
+  const sk = secret();
+  return `mode=${cashfreeMode()} appId=${id.slice(0, 8)}… (${id.length} chars) secret=${(sk.match(/^cfsk_ma_(test|prod)/) || ['unknown format'])[0]} (${sk.length} chars)`;
+};
 
 export async function cashfree(path, { method = 'GET', body } = {}) {
   const res = await fetch(baseUrl() + path, {
     method,
     headers: {
-      'x-client-id': process.env.CASHFREE_APP_ID,
-      'x-client-secret': process.env.CASHFREE_SECRET_KEY,
+      'x-client-id': appId(),
+      'x-client-secret': secret(),
       'x-api-version': API_VERSION,
       'Content-Type': 'application/json',
       Accept: 'application/json',
@@ -36,7 +48,7 @@ export function normalisePhone(raw) {
 // Webhook signature: base64(HMAC-SHA256(timestamp + rawBody, secret key)).
 export function verifyWebhookSignature(rawBody, timestamp, signature) {
   if (!timestamp || !signature) return false;
-  const expected = crypto.createHmac('sha256', process.env.CASHFREE_SECRET_KEY).update(timestamp + rawBody).digest('base64');
+  const expected = crypto.createHmac('sha256', secret()).update(timestamp + rawBody).digest('base64');
   return expected.length === signature.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
 }
 
