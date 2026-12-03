@@ -76,12 +76,12 @@ const POLICY_DATA = {
       {
         h2: '2. Payments',
         content:
-          'Online payments are processed by Razorpay. Card, UPI and bank details are entered on Razorpay\'s secure page; we never see or store them.',
+          'Online payments are processed by Cashfree Payments. Card, UPI and bank details are entered on Cashfree\'s secure payment window; we never see or store them.',
       },
       {
         h2: '3. Sharing',
         content:
-          'We do not sell your personal information. It is shared only with our payment partner (Razorpay) and delivery partners, as needed to complete your order, or when required by law.',
+          'We do not sell your personal information. It is shared only with our payment partner (Cashfree Payments) and delivery partners, as needed to complete your order, or when required by law.',
       },
       {
         h2: '4. Your choices',

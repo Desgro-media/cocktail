@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, CreditCard, Globe, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import ProductImage from '../components/ProductImage';
 import { BRAND } from '../data/products';
 import { STORE, COUNTRIES, isShippable, shippingFor, isCourierSeparate } from '../config/store';
-import { createPayment, isPaymentConfigured } from '../services/payments';
+import { createPayment, isPaymentConfigured, verifyPayment } from '../services/payments';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 
 export default function Checkout() {
@@ -19,6 +19,22 @@ export default function Checkout() {
   const [busy, setBusy] = useState(false);
   const [paid, setPaid] = useState(null); // { paymentId, email }
   const formRef = useRef(null);
+
+  // Some payment methods leave our site and come back to /checkout?order_id=...; confirm and show the result.
+  useEffect(() => {
+    const orderId = new URLSearchParams(window.location.search).get('order_id');
+    if (!orderId) return;
+    verifyPayment(orderId).then((res) => {
+      if (res.status === 'paid') {
+        setPaid({ paymentId: res.paymentId, email: form.email || 'your email' });
+        clearCart();
+      } else {
+        showToast('Payment was not completed. You can try again.');
+      }
+      window.history.replaceState(null, '', '/checkout');
+    }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   if (paid) {

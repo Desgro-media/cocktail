@@ -12,10 +12,11 @@ React 19 + Vite + Tailwind. Run with `npm install && npm run dev`.
 - **Instagram reels on the homepage:** `src/components/InstagramReels.jsx` (list of reel IDs).
 - **WhatsApp / Instagram links, brand text:** `BRAND` in `src/data/products.js`.
 
-## Online payments (Razorpay, international + India)
-- Frontend: `src/services/payments.js` (Razorpay Checkout). Backend: Vercel functions in `api/payments/`
-  (`create` prices the order on the server, `verify` checks the payment signature, `webhook` receives paid orders).
-- Shipping charges and countries: `SHIPPING` and `STORE.shipTo` in `src/config/store.js` (shipping values are placeholders).
-- Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` in Vercel → Settings → Environment Variables (see `.env.example`).
-- Razorpay webhook URL: `https://<your-domain>/api/payments/webhook`, event `payment.captured`.
+## Online payments (Cashfree)
+- Frontend: `src/services/payments.js` (Cashfree Checkout popup). Backend: Vercel functions in `api/payments/`
+  (`create` prices the order on the server, `verify` confirms payment with Cashfree, `webhook` receives payment events).
+- Orders are saved in Neon Postgres (`orders` table, created automatically).
+- Courier charge and countries: `SHIPPING` and `STORE.shipTo` in `src/config/store.js`.
+- Set `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_ENV` (`sandbox` or `production`) and `DATABASE_URL` in Vercel (see `.env.example`).
+- The webhook URL is sent with each order automatically; nothing to configure in the Cashfree dashboard.
 - `npm run dev` does not run the `api/` functions; use `vercel dev` to test payments locally.

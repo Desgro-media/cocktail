@@ -26,8 +26,8 @@ export function priceOrder(body) {
   const shipping = shippingFor(country);
   const total = subtotal + shipping;
 
-  // Razorpay "notes": max 15 keys, 256 chars each. Shown in the dashboard and in webhooks.
-  const razorpayNotes = {
+  // Short key/value notes shown in the gateway dashboard (Cashfree "order_tags"), max 256 chars each.
+  const tags = {
     customer_name: clip(customer.name),
     email: clip(customer.email),
     phone: clip(customer.phone),
@@ -38,7 +38,7 @@ export function priceOrder(body) {
     design_notes: clip(notes),
   };
 
-  return { lines, subtotal, shipping, total, currency: STORE.baseCurrency, razorpayNotes };
+  return { lines, subtotal, shipping, total, currency: STORE.baseCurrency, tags };
 }
 
 export const json = (data, status = 200) =>

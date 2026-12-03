@@ -11,7 +11,7 @@ export const BRAND = {
   instagram: 'https://www.instagram.com/cocktail_custom_/',
   whatsapp: 'https://wa.me/message/ULSJXJDDOUOVL1',
   city: 'Trivandrum, Kerala',
-  // Registered business details (shown on Contact, policies and footer; Razorpay checks these)
+  // Registered business details (shown on Contact, policies and footer; the payment gateway checks these)
   legalName: 'COCKTAIL MENS WEAR',
   address: 'Kulavikonam, Nedumangad, Thiruvananthapuram, Kerala 695541, India',
   email: 'cocktailcustom@gmail.com',

@@ -10,7 +10,7 @@ export const STORE = {
 
   // Payment gateway: null until the client chooses one. See src/services/payments.js.
   // Examples later: 'razorpay' | 'cashfree' | 'payu' | 'paypal' | 'stripe'
-  gateway: 'razorpay',
+  gateway: 'cashfree',
 
   // Countries we ship to. 'IN' is domestic. Remove a country here to stop taking paid orders for it.
   shipTo: ['IN', 'AE', 'SA', 'QA', 'KW', 'OM', 'BH', 'SG', 'MY', 'GB', 'US', 'CA', 'AU', 'DE'],
@@ -20,7 +20,7 @@ export const STORE = {
 // - India: every order pays the courier charge below (there is no free delivery).
 //   ⚠️  domesticFee is a PLACEHOLDER: set it to the client's real courier charge.
 // - International: the courier charge is NOT collected at checkout. The shop quotes it after packing
-//   and collects it separately (e.g. a Razorpay Payment Link). Import duties are paid by the customer on delivery.
+//   and collects it separately (e.g. a Cashfree Payment Link). Import duties are paid by the customer on delivery.
 export const SHIPPING = {
   domesticFee: 99,
 };
