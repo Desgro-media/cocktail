@@ -2,10 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Camera } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import { SECTION_LINKS, BRAND } from '../data/products';
+import { BRAND } from '../data/products';
+import { useCatalog } from '../context/ProductsContext';
+
 import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Footer() {
+  const { sectionLinks: SECTION_LINKS } = useCatalog();
   return (
     <footer className="bg-footerBlack text-white pt-16 md:pt-20 border-t border-white/10">
       <div className="max-w-[1320px] mx-auto px-4 md:px-10">

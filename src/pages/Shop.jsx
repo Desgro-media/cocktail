@@ -3,11 +3,14 @@ import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import SortMenu from '../components/SortMenu';
-import { PRODUCTS, CATEGORIES, SECTIONS, ALL_SECTIONS, COLLECTIONS, inSection, BRAND } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
+import { BRAND } from '../data/products';
 
 // URL: /shop?for=<section>&category=<type>&collection=<id>   e.g. /shop?collection=christmas&for=men
 export default function Shop() {
   const [params, setParams] = useSearchParams();
+  const { products: PRODUCTS, catalog } = useProducts();
+  const { categories: CATEGORIES, sections: SECTIONS, allSections: ALL_SECTIONS, collections: COLLECTIONS, inSection, groupOf } = catalog;
   const section = params.get('for') || 'all';
   const category = params.get('category') || 'all';
   const collection = params.get('collection') || 'all';
@@ -15,8 +18,8 @@ export default function Shop() {
   const [sort, setSort] = useState('featured');
 
   const current = ALL_SECTIONS.find((s) => s.id === section);
-  const kids = SECTIONS.find((s) => s.children);
-  const inKids = section === kids.id || kids.children.some((c) => c.id === section);
+  // The section with sub-sections we're in (e.g. Kids → Kids Boys / Kids Girls), to show its sub-filter.
+  const group = groupOf(section);
 
   // Products in the chosen section (before the type filter), to show only types that exist there
   const inChosenSection = useMemo(
@@ -24,7 +27,7 @@ export default function Shop() {
       PRODUCTS.filter(
         (p) => (section === 'all' || inSection(p, section)) && (collection === 'all' || p.collection === collection)
       ),
-    [section, collection]
+    [PRODUCTS, section, collection, inSection]
   );
   const types = CATEGORIES.filter((c) => inChosenSection.some((p) => p.category === c.id));
 
@@ -84,7 +87,7 @@ export default function Shop() {
               <button
                 key={s.id}
                 onClick={() => pickSection(s.id)}
-                className={chip(s.children ? inKids : section === s.id)}
+                className={chip(s.children ? group?.id === s.id : section === s.id)}
               >
                 {s.name}
               </button>
@@ -92,10 +95,10 @@ export default function Shop() {
           </div>
 
           {/* Kids: boys / girls */}
-          {inKids && (
-            <div className={row} role="group" aria-label="Kids">
-              <button onClick={() => pickSection(kids.id)} className={chip(section === kids.id, true)}>All kids</button>
-              {kids.children.map((c) => (
+          {group && (
+            <div className={row} role="group" aria-label={group.name}>
+              <button onClick={() => pickSection(group.id)} className={chip(section === group.id, true)}>All {group.name}</button>
+              {group.children.map((c) => (
                 <button key={c.id} onClick={() => pickSection(c.id)} className={chip(section === c.id, true)}>
                   {c.name}
                 </button>

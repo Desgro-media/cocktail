@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useProducts } from './ProductsContext';
 
 const CartContext = createContext(null);
 
@@ -19,6 +20,25 @@ export function CartProvider({ children }) {
   const [badgeBump, setBadgeBump] = useState(false);
   const [toast, setToast] = useState(null);
   const [flyingItem, setFlyingItem] = useState(null);
+
+  // When the live product list arrives, refresh prices, names and photos saved in the bag, so the bag
+  // shows what checkout will charge after an admin edit.
+  const { products, live } = useProducts();
+  useEffect(() => {
+    if (!live) return;
+    setItems((prev) => {
+      let changed = false;
+      const next = prev.map((item) => {
+        const p = products.find((x) => x.id === item.id);
+        if (!p) return item;
+        const image = p.images[0] || item.image;
+        if (p.price === item.price && p.mrp === item.mrp && p.name === item.name && p.slug === item.slug && image === item.image) return item;
+        changed = true;
+        return { ...item, price: p.price, mrp: p.mrp, name: p.name, slug: p.slug, image, product: p };
+      });
+      return changed ? next : prev;
+    });
+  }, [products, live]);
 
   useEffect(() => {
     try {

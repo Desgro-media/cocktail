@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
-import { PRODUCTS, CATEGORIES, SECTION_LINKS } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import ProductImage from './ProductImage';
 
 export default function SearchOverlay({ isOpen, onClose }) {
   const [query, setQuery] = useState('');
+  const { products: PRODUCTS, catalog } = useProducts();
+  const { categories: CATEGORIES, sectionLinks: SECTION_LINKS } = catalog;
   const inputRef = useRef(null);
 
   useEffect(() => {

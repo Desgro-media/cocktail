@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { PRODUCTS } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import ProductImage from './ProductImage';
 
 export default function CartDrawer() {
@@ -19,6 +19,7 @@ export default function CartDrawer() {
   } = useCart();
 
   const navigate = useNavigate();
+  const { products: PRODUCTS } = useProducts();
 
   // Find a product that isn't currently in the cart for upsell
   const upsellProduct =

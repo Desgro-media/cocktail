@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Sparkles, Play, Pause, Compass, MapPin, CheckCircle2 } from 'lucide-react';
 import StoryAtmosphereCanvas from './StoryAtmosphereCanvas';
-import { CATEGORIES, BRAND } from '../data/products';
+import { BRAND } from '../data/products';
+import { useCatalog } from '../context/ProductsContext';
+
 
 export const STORY_CHAPTERS = [
   {
@@ -66,6 +68,7 @@ export const STORY_CHAPTERS = [
 ];
 
 export default function StoryHero() {
+  const { categories: CATEGORIES } = useCatalog();
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);

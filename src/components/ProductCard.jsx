@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ProductImage from './ProductImage';
-import { CATEGORIES } from '../data/products';
+import { useCatalog } from '../context/ProductsContext';
 
 
 export default function ProductCard({ product, showAddButton = false }) {
-  const category = CATEGORIES.find((c) => c.id === product.category)?.name;
+  const category = useCatalog().categoryName(product.category);
   const off = product.mrp > product.price ? Math.round(((product.mrp - product.price) / product.mrp) * 100) : 0;
 
   return (

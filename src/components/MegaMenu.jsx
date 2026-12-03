@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { CATEGORIES, PRODUCTS, SECTION_LINKS } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import ProductImage from './ProductImage';
 
 export default function MegaMenu({ onClose }) {
-  const featured = PRODUCTS[0];
+  const { products, catalog } = useProducts();
+  const featured = products[0];
+  const { categories: CATEGORIES, sectionLinks: SECTION_LINKS } = catalog;
   return (
     <motion.div
       initial={{ opacity: 0, y: -10 }}
@@ -54,14 +56,14 @@ export default function MegaMenu({ onClose }) {
             View everything <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
-        <Link to={`/product/${featured.slug}`} onClick={onClose} className="col-span-4 group block">
+        {featured && <Link to={`/product/${featured.slug}`} onClick={onClose} className="col-span-4 group block">
           <p className="text-[12px] font-bold text-muted uppercase tracking-[0.2em] mb-4">Featured</p>
           <div className="aspect-[4/5] max-h-[260px] w-full overflow-hidden bg-mist">
             <ProductImage src={featured.images[0]} alt={featured.name} label={featured.name} className="w-full h-full object-cover" />
           </div>
           <span className="font-display text-xl mt-3 block group-hover:underline decoration-brand decoration-[3px] underline-offset-4">{featured.name}</span>
           <span className="text-sm font-bold">₹{featured.price}</span>
-        </Link>
+        </Link>}
       </div>
     </motion.div>
   );

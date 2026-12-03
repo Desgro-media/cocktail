@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Camera } from 'lucide-react';
-import { BRAND, CATEGORIES } from '../data/products';
+import { BRAND } from '../data/products';
+import { useCatalog } from '../context/ProductsContext';
+
 
 export default function About() {
+  const { categories: CATEGORIES } = useCatalog();
   return (
     <div className="bg-mist">
       <section className="bg-dark-grad text-white py-20 md:py-28">

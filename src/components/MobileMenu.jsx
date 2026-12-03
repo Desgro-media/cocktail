@@ -2,10 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Camera } from 'lucide-react';
-import { SECTIONS, CATEGORIES, BRAND } from '../data/products';
+import { BRAND } from '../data/products';
+import { useCatalog } from '../context/ProductsContext';
+
 import WhatsAppIcon from './WhatsAppIcon';
 
 export default function MobileMenu({ isOpen, onClose }) {
+  const { sections: SECTIONS, categories: CATEGORIES } = useCatalog();
   return (
     <AnimatePresence>
       {isOpen && (
