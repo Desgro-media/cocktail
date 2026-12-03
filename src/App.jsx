@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -26,8 +26,21 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Account from './pages/Account';
 
+// Admin panel (/admin): loaded only when visited, so shoppers never download it.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
 export default function App() {
   const location = useLocation();
+
+  if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-mist" />}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen relative selection:bg-brand selection:text-ink">

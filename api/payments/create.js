@@ -4,6 +4,7 @@
 import { priceOrder, json } from '../_lib/order.js';
 import { cashfree, cashfreeMode, isConfigured, normalisePhone, describeKeys } from '../_lib/cashfree.js';
 import { saveNewOrder } from '../_lib/db.js';
+import { listProducts } from '../_lib/products.js';
 
 export async function POST(request) {
   if (!isConfigured()) return json({ error: 'Online payment is not set up yet. Please order on WhatsApp.' }, 503);
@@ -11,7 +12,18 @@ export async function POST(request) {
   let order, body;
   try {
     body = await request.json();
-    order = priceOrder(body);
+  } catch {
+    return json({ error: 'Bad request.' }, 400);
+  }
+  let products;
+  try {
+    products = await listProducts();
+  } catch (e) {
+    console.error('Could not load products', e.message);
+    return json({ error: 'Could not start the payment. Please try again or order on WhatsApp.' }, 503);
+  }
+  try {
+    order = priceOrder(body, products);
   } catch (e) {
     return json({ error: e instanceof SyntaxError ? 'Bad request.' : e.message }, 400);
   }

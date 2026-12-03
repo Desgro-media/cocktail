@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { PRODUCTS, CATEGORIES, BRAND, sectionName } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
+import { BRAND } from '../data/products';
 import { useCart } from '../context/CartContext';
 import ProductImage from '../components/ProductImage';
 import ProductCard from '../components/ProductCard';
@@ -9,6 +10,8 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 
 export default function ProductDetail() {
   const { slug } = useParams();
+  const { products: PRODUCTS, loaded, catalog } = useProducts();
+  const { categoryName, sectionName } = catalog;
   const product = PRODUCTS.find((p) => p.slug === slug);
   const { addToCart } = useCart();
   const [size, setSize] = useState(null);
@@ -41,6 +44,7 @@ export default function ProductDetail() {
     setNeedSize(false);
   }, [slug]);
 
+  if (!product && !loaded) return <div className="py-32" aria-busy="true" />;
   if (!product) {
     return (
       <div className="py-32 text-center">
@@ -50,7 +54,7 @@ export default function ProductDetail() {
     );
   }
 
-  const category = CATEGORIES.find((c) => c.id === product.category)?.name;
+  const category = categoryName(product.category);
   const section = product.for[0];
   // Same section first, then same type
   const related = PRODUCTS.filter((p) => p.id !== product.id && p.for.some((f) => product.for.includes(f)))

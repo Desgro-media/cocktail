@@ -213,7 +213,7 @@ export const COLLECTIONS = [
   {
     id: 'christmas',
     name: 'Christmas Collection',
-    tagline: 'Festive and devotional prints for the season',
+    tagline: "Men's shirts for the season. Santa, reindeer and snowy nights, plus devotional prints of Jesus, Mother Mary and the cross. Printed to order in Trivandrum.",
     banner: '/products/christmas/christmas-collection-banner.jpg',
   },
 ];
@@ -274,15 +274,18 @@ const CHRISTMAS = [
     'Black shirt with Jesus in the crown of thorns and the cross on the hill at dusk.'),
 ];
 
-// Order: existing products with real photos, then the Christmas collection, then items still awaiting photos
+// Order: existing products with real photos, then the Christmas collection, then items still awaiting photos.
+// These are the starting products: the first time the site talks to the database they are copied into it,
+// and from then on products are managed in the admin panel (/admin). This list is only used as a fallback
+// when the database can't be reached (for example `npm run dev`, which doesn't run the api/ functions).
 const hasPhoto = (p) => p.slug in PHOTOS;
-// True when a product has a real photo (not the branded placeholder tile)
-export const hasRealPhoto = (p) => p.collection === 'christmas' || hasPhoto(p);
 export const PRODUCTS = [
   ...ALL_PRODUCTS.filter(hasPhoto),
-  ...CHRISTMAS,
-  ...ALL_PRODUCTS.filter((p) => !hasPhoto(p)),
-];
+  ...CHRISTMAS.map((p) => ({ ...p, hasPhoto: true })),
+  ...ALL_PRODUCTS.filter((p) => !hasPhoto(p)).map((p) => ({ ...p, hasPhoto: false })),
+].map((p) => ({ hasPhoto: true, ...p }));
+// True when a product has a real photo (not the branded placeholder tile)
+export const hasRealPhoto = (p) => p.hasPhoto !== false && p.images?.length > 0;
 
 export const FAQS = [
   {

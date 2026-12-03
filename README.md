@@ -5,10 +5,25 @@ Instagram: https://www.instagram.com/cocktail_custom_/
 
 React 19 + Vite + Tailwind. Run with `npm install && npm run dev`.
 
+## Admin panel (`/admin`)
+- Sign in at `https://<your-site>/admin` with the password in the `ADMIN_PASSWORD` environment variable
+  (set it in Vercel → Settings → Environment Variables, at least 8 characters, then redeploy).
+- **Products:** add, edit, hide, mark out of stock, delete and reorder products; upload photos (resized in the
+  browser and stored in Neon). Changes show in the shop within about a minute. Checkout prices come from here.
+- **Orders:** every paid order (plus unpaid and failed checkouts), searchable, with a status for each one
+  (New → Processing → Shipped → Delivered / Cancelled), tracking number and private notes.
+- **Categories:** add, rename, reorder and delete product types, "who it's for" sections (with sub-sections,
+  e.g. Kids → Kids Boys) and collections (with a homepage banner). The first collection that has products is
+  featured on the homepage. Deleting one that products use asks where to move them.
+- **Dashboard:** sales today / this month / all time, last 14 days, best sellers, orders still to ship.
+- The first time the site connects to the database, the products in `src/data/products.js` are copied in.
+  The same happens for product types, sections and collections. After that, edit them in the admin panel;
+  the file is only a fallback when the database is unreachable.
+
 ## Editing content
-- **Products, prices, sizes, FAQs:** `src/data/products.js` (prices are placeholders — update them).
-- **Product photos:** put files in `public/products/` named `<slug>-1.jpg`, `<slug>-2.jpg`
-  (e.g. `kids-ayyappa-shirt-1.jpg`). Until a photo exists a branded placeholder is shown.
+- **Products, prices, photos:** in the admin panel (see above).
+- **Product types, sections, collections:** in the admin panel (Categories).
+- **FAQs, brand details:** `src/data/products.js`.
 - **Instagram reels on the homepage:** `src/components/InstagramReels.jsx` (list of reel IDs).
 - **WhatsApp / Instagram links, brand text:** `BRAND` in `src/data/products.js`.
 
@@ -19,4 +34,4 @@ React 19 + Vite + Tailwind. Run with `npm install && npm run dev`.
 - Courier charge and countries: `SHIPPING` and `STORE.shipTo` in `src/config/store.js`.
 - Set `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_ENV` (`sandbox` or `production`) and `DATABASE_URL` in Vercel (see `.env.example`).
 - The webhook URL is sent with each order automatically; nothing to configure in the Cashfree dashboard.
-- `npm run dev` does not run the `api/` functions; use `vercel dev` to test payments locally.
+- `npm run dev` does not run the `api/` functions; use `vercel dev` to test payments and the admin panel locally.
